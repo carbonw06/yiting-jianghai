@@ -463,7 +463,7 @@ addEventListener('garden:route',e=>{
 
 ;
 /* visit.js */
-/* 一庭江海 · 十庭十境. Text and links live in the article markup. */
+/* 一庭山海 · 十庭十境. Text and links live in the article markup. */
 (() => {
   'use strict';
   const root = document.querySelector('#page-visit');
@@ -1351,7 +1351,7 @@ window.addEventListener('garden:route',({detail})=>{
  overview.fetchPriority='high';overview.loading='eager';
  for(const v of volumes)v.hidden=true;
  for(const item of pages)item.hidden=true;
- document.title='造园图鉴 · 一庭江海';return;
+ document.title='造园图鉴 · 一庭山海';return;
  }
  opener.hidden=true;reader.hidden=false;
  leaf=chosen;volume=chosen.closest('[data-volume]');
@@ -1359,7 +1359,7 @@ window.addEventListener('garden:route',({detail})=>{
  for(const item of pages)item.hidden=item!==leaf;
  for(const link of heads)current(link,link.dataset.vol===volume.dataset.volume);
  for(const link of thumbs)current(link,link.dataset.thumb===leaf.dataset.entry);
- document.title=$('h1',leaf).textContent+' · 造园图鉴 · 一庭江海';
+ document.title=$('h1',leaf).textContent+' · 造园图鉴 · 一庭山海';
  if(!detail.restore&&!document.querySelector('dialog[open]')){const dest=$('h1',leaf);dest.tabIndex=-1;dest.focus({preventScroll:true})}
  if(memory.has(leaf))memory.get(leaf).revive?.();else listen(leaf);
 });
@@ -2345,7 +2345,7 @@ Object.assign(Y,{draw,prepare,projection,frameObject,paint,ellipse,radial,A,B})
 })();
 ;
 /* make.js */
-/* 一庭江海 · 造庭 · 存放坐标、选材、笔触与图层次序，图像按需生成。 */
+/* 一庭山海 · 造庭 · 存放坐标、选材、笔触与图层次序，图像按需生成。 */
 (()=>{'use strict';
 const Y=window.Yard;
 if(!Y||!document.getElementById('ykDesk'))return;
@@ -3178,14 +3178,14 @@ function help(){
  launch('help','<dl class="yk-pophelp">'+text.map(([t,x])=>'<div><dt>'+t+'</dt><dd>'+x+'</dd></div>').join('')+'</dl>'+linebtn('cancel','回去造庭'),'造庭用法')
 }
 
-function filename(){return (s.name||'一庭江海').replace(/[<>:"/\\|?*\x00-\x1F]/g,'').slice(0,24)||'一庭江海'}
+function filename(){return (s.name||'一庭山海').replace(/[<>:"/\\|?*\x00-\x1F]/g,'').slice(0,24)||'一庭山海'}
 function download(blob,name){
  const url=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=url;a.download=name;(D.open?$('Pane'):$('Desk')).appendChild(a);
  a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)
 }
 function downloadPlan(){
- const details={...s,题名:s.name,署名:s.signature,手记:s.note,取意:styles[s.study]?.[0]||'',景物:[...new Set(s.items.map(o=>assets[o.k].label))],相关鉴赏:gardenNames.includes(s.study)?'#visit/'+s.study:'#elements',图志:'一庭江海 · 造庭',view:plan?'plan':'court'};
+ const details={...s,题名:s.name,署名:s.signature,手记:s.note,取意:styles[s.study]?.[0]||'',景物:[...new Set(s.items.map(o=>assets[o.k].label))],相关鉴赏:gardenNames.includes(s.study)?'#visit/'+s.study:'#elements',图志:'一庭山海 · 造庭',view:plan?'plan':'court'};
  download(new Blob([JSON.stringify(details,null,2)],{type:'application/json;charset=utf-8'}),filename()+'.庭稿.json')
 }
 $('Upload').onchange=async e=>{
@@ -3208,7 +3208,7 @@ function toSheet(img,w){
  c.fillStyle='#525b4b';c.font='400 36px GardenSerif,STSong,SimSun,serif';
  c.fillText(s.note||forms[s.form][0]+'　'+scenes[s.scene][0]+'　'+(plan?'俯视':'廊下'),98,1532,2100);
  c.fillStyle='#5b6253';c.font='420 31px GardenSerif,STSong,SimSun,serif';
- c.fillText('一 庭 江 海　 /　枯山水庭园图志',84,1667);
+ c.fillText('一 庭 山 海　 /　枯山水庭园图志',84,1667);
  c.textAlign='right';
  let materials=[...new Set(s.items.filter(o=>!o.hide).map(o=>assets[o.k].label))];
  const detail=[palettes[s.soil.color][0]+kinds[s.soil.mat][0],patterns[s.pattern.type][0],...materials.slice(0,6)];
@@ -3580,7 +3580,7 @@ function openBook(id){
  now=index;const c=cards[index];
  if(!modal.open){readingOrder=(currentPage==='books'&&groupSet.includes(now))?[...groupSet]:fullIndex;opener=document.activeElement;prevTitle=document.title}
  if(!readingOrder.includes(now))readingOrder=fullIndex;
- document.title=c.title+' · 藏书阁 · 一庭江海';
+ document.title=c.title+' · 藏书阁 · 一庭山海';
  $('lib-section').textContent='／　'+type(c);$('lib-name').textContent=c.title;$('lib-author').textContent=c.credit;$('lib-intro').textContent=c.intro;$('lib-look').textContent=c.reading;
  const url=$('lib-urls');url.replaceChildren(...c.links.map(pair=>ext(pair[0]+' ↗',pair[1])));
  const go=$('lib-jump');go.href=c.route||'#books';go.textContent=({'#time':'回到庭史','#visit':'去鉴赏里细看','#elements':'翻开元素图鉴','#make':'亲手造庭'})[go.getAttribute('href').split('/')[0]]||'浏览资料索引';go.append('　→');
@@ -3707,7 +3707,7 @@ function render(refresh=false){
  active=page;document.body.dataset.route=page;
  $$('.page').forEach(el=>{el.hidden=el.dataset.page!==page});
  $$('.primary a,.to-books,.gx-menu a').forEach(a=>{if(a.getAttribute('href')==='#'+page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- document.title=(page==='home'?'一庭江海 · 枯山水庭园图志':(page==='visit'&&slugTitle[slug]?slugTitle[slug]+' · ':'')+routeNames[page]+' · 一庭江海');
+ document.title=(page==='home'?'一庭山海 · 枯山水庭园图志':(page==='visit'&&slugTitle[slug]?slugTitle[slug]+' · ':'')+routeNames[page]+' · 一庭山海');
  let j=chapters.indexOf(page)+1;
  $('nextPart').hidden=j>=5||page==='home';
  if(j<5){const a=$('nextPart').firstElementChild;a.href='#'+chapters[j];a.querySelector('b').textContent=routeNames[chapters[j]]+' · '+nextNames[j];$('nextNum').textContent='下一章'}
@@ -3728,7 +3728,7 @@ let loc='',storedEntry='',sameBook=false;
 function sync(force=false){
  if(!force&&loc===location.href&&storedEntry===history.state?.entry)return;
  if(history.state?.entry===oldKey&&loc.includes('#book/')&&!location.hash.startsWith('#book/')){
-  window.Shelf?.dismiss();loc=location.href;storedEntry=oldKey;document.title=window.Shelf?.previousTitle||routeNames[active]+' · 一庭江海';return;
+  window.Shelf?.dismiss();loc=location.href;storedEntry=oldKey;document.title=window.Shelf?.previousTitle||routeNames[active]+' · 一庭山海';return;
  }
  render(force);loc=location.href;storedEntry=history.state?.entry;
 }
