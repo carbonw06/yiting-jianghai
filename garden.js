@@ -3779,7 +3779,7 @@ function preparePage(page,priority='auto'){
 }
 const connection=navigator.connection,limitData=connection?.saveData||/2g/.test(connection?.effectiveType||'');
 if(!limitData&&location.protocol!=='file:'){
- const hint=e=>{const link=e.target.closest?.('a[href^="#"]');if(link)preparePage(link.hash.slice(1).split('/')[0])};
+ const hint=e=>{const link=e.target.closest?.('a[href^="#"]');if(link)preparePage(link.getAttribute('href').slice(1).split('/')[0])};
  document.addEventListener('pointerover',hint,{passive:true});document.addEventListener('focusin',hint);
  window.addEventListener('load',()=>setTimeout(()=>{if(active==='home'&&!document.hidden)preparePage('time','low')},1250),{once:true})
 }
